@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta property="og:image" content="./img/compartilhamento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Rodapés | Santa Luzia • Tabela 104</title>
+<meta name="description" content="Catálogo interno de rodapés Santa Luzia com preços da Tabela 104: Linha LEV, Bellitas Renova, Bellitas Flex e Essence.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="./img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Santa Luzia — início">
+      <img src="./img/logo-santaluzia.png" alt="Santa Luzia" width="200" height="32">
+    </a>
+    <div class="topbar__meta">
+      <span class="pill pill--dark">Tabela 104</span>
+      <button class="btn btn--ghost" type="button" id="printBtn" aria-label="Imprimir catálogo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>
+        <span>Imprimir</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow">Catálogo comercial • Engenharia</p>
+      <h1>Rodapés <strong>Santa Luzia</strong></h1>
+      <p class="hero__lead">Consulte os produtos pela altura do perfil e compare o preço da barra/peça com o preço por metro linear.</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div><dt>Produtos</dt><dd id="statProducts">—</dd></div>
+      <div><dt>Linhas</dt><dd id="statLines">—</dd></div>
+      <div><dt>Alturas</dt><dd id="statHeights">—</dd></div>
+    </dl>
+  </div>
+  <span class="hero__mark" aria-hidden="true"></span>
+</section>
+
+<main class="wrap">
+  <section class="filters" aria-label="Filtros">
+    <label class="field field--search">
+      <span class="sr-only">Buscar</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Buscar por código, modelo ou descrição…" autocomplete="off">
+    </label>
+    <label class="field">
+      <span class="field__label">Linha</span>
+      <select id="line"><option value="">Todas as linhas</option></select>
+    </label>
+    <label class="field">
+      <span class="field__label">Ordenar</span>
+      <select id="sort">
+        <option value="line">Linha e altura</option>
+        <option value="desc">Preço: maior para menor</option>
+        <option value="asc">Preço: menor para maior</option>
+        <option value="height">Altura: menor para maior</option>
+      </select>
+    </label>
+
+    <div class="chips" role="group" aria-label="Altura do perfil" id="heightChips"></div>
+  </section>
+
+  <div class="summary">
+    <div>
+      <h2>Produtos disponíveis</h2>
+      <p id="count" class="summary__count" aria-live="polite"></p>
+    </div>
+    <div class="summary__actions">
+      <button type="button" class="link-btn" id="clearBtn" hidden>Limpar filtros</button>
+      <div class="toggle" role="group" aria-label="Modo de visualização">
+        <button type="button" data-view="grid" aria-pressed="true" title="Cards">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Cards</span>
+        </button>
+        <button type="button" data-view="table" aria-pressed="false" title="Tabela">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <span>Tabela</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="table-wrap" id="tableWrap" hidden>
+    <table class="ptable">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Descrição</th>
+          <th>Linha</th>
+          <th class="num">Altura</th>
+          <th class="num">Espessura</th>
+          <th class="num">Barra / peça</th>
+          <th class="num">Metro linear</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="empty" id="empty" hidden>
+    <span class="empty__mark" aria-hidden="true"></span>
+    <p>Nenhum produto encontrado com esses filtros.</p>
+    <button type="button" class="btn" id="emptyClear">Limpar filtros</button>
+  </div>
+
+  <aside class="note">
+    <h3>Critério utilizado</h3>
+    <p>Somente valores da Tabela 104. “Preço da barra/peça” corresponde à coluna <b>PREÇO DA PEÇA (+500)</b>; “Preço por metro” corresponde à coluna <b>PREÇO POR METRO (+500 ML)</b>. Produtos repetidos pelo mesmo código foram exibidos uma única vez. A altura é apresentada em centímetros, convertida da largura em milímetros informada na planilha; a espessura (em mm) vem da coluna Espessura da planilha. Imagens dos produtos: site oficial industriasantaluzia.com.br.</p>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <img src="./img/logo-santaluzia.png" alt="Santa Luzia" width="140" height="22" class="footer__logo">
+    <p>Catálogo de consulta • Valores conforme arquivo NOVA.xlsx</p>
+    <a href="https://www.industriasantaluzia.com.br/" target="_blank" rel="noopener">industriasantaluzia.com.br</a>
+  </div>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
